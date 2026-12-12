@@ -1,0 +1,96 @@
+/* Soft neutral background */
+.stApp {
+    background-color: #f5f7fa;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background-color: #edf1f6;
+}
+
+/* Content spacing */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: #26364a;
+}
+
+/* Search input */
+.stTextInput input {
+    background-color: #ffffff !important;
+    border: 1px solid #d5dce5 !important;
+    border-radius: 8px !important;
+    color: #26364a !important;
+    box-shadow: none !important;
+}
+
+/* Input focus */
+.stTextInput input:focus,
+.stTextInput input:focus-visible {
+    border: 1px solid #647b98 !important;
+    box-shadow: 0 0 0 1px #647b98 !important;
+    outline: none !important;
+}
+
+/* Hide Streamlit form keyboard hint */
+.stForm [data-testid="InputInstructions"] {
+    display: none !important;
+}
+
+/* Get News button */
+.stFormSubmitButton > button {
+    background-color: #40566f !important;
+    color: #ffffff !important;
+    border: 1px solid #40566f !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    min-height: 42px !important;
+    box-shadow: none !important;
+}
+
+/* Button hover */
+.stFormSubmitButton > button:hover {
+    background-color: #34485f !important;
+    border-color: #34485f !important;
+    color: #ffffff !important;
+}
+
+/* Remove orange focus outline on buttons */
+.stFormSubmitButton > button:focus,
+.stFormSubmitButton > button:focus-visible {
+    box-shadow: 0 0 0 2px #b9c7d6 !important;
+    outline: none !important;
+}
+
+/* Dropdowns */
+.stSelectbox [data-baseweb="select"] > div {
+    background-color: #ffffff !important;
+    border-color: #d5dce5 !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+
+/* Dropdown focus */
+.stSelectbox [data-baseweb="select"] > div:focus-within {
+    border-color: #647b98 !important;
+    box-shadow: 0 0 0 1px #647b98 !important;
+}
+
+/* Dropdown hover */
+.stSelectbox [data-baseweb="select"] > div:hover {
+    border-color: #9aaabd !important;
+}
+
+/* Dropdown options */
+[role="option"]:hover {
+    background-color: #edf2f7 !important;
+}
+
+/* Slider accent */
+.stSlider {
+    accent-color: #647b98;
+}

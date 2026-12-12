@@ -19,6 +19,8 @@ The generated reports help users understand key news developments, possible busi
 - Allow users to select different AI models for summary generation.
 - Provide an option to download generated research summaries.
 - Maintain recent search history for convenient access to previously searched topics.
+- Allow users to control the number of news articles retrieved.
+- Provide sorting options to organize news articles by date, relevance, or popularity.
 
 ## 3. Features
 
@@ -57,8 +59,21 @@ Users can select their preferred model before generating the research summary.
 ### 3.5 Recent Search History
 
 - Maintains a list of the five most recent unique searches during the active application session.
-- Allows users to click a previous search to automatically populate the search input field.
-- Helps users quickly revisit previously searched companies and topics.
+- Allows users to click a previous search to automatically populate the search input field and retrieve updated research results.- Helps users quickly revisit previously searched companies and topics.
+
+### 3.6 Article Count Filter
+
+- Allows users to select the number of news articles to retrieve.
+- Provides options to retrieve 5, 10, 15, or 20 articles.
+- Automatically refreshes research results when the article count is changed.
+
+### 3.7 Article Sorting
+
+- Allows users to sort retrieved news articles using three options:
+  - Newest first
+  - Most relevant
+  - Most popular
+- Automatically refreshes research results when the sorting option is changed.
 
 ## 4. Technologies Used
 
@@ -71,18 +86,47 @@ Users can select their preferred model before generating the research summary.
 | NewsAPI | Retrieval of news article metadata |
 | python-dotenv | Secure management of environment variables |
 
-## 5. Application Workflow
+## 5. Project Structure
+
+```
+NextHikes-Project9/
+│
+├── .streamlit/
+│   └── config.toml
+│
+├── screenshots/
+│
+├── styles/
+│   └── style.css
+│
+├── app.py
+├── langchain_config.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+- **.streamlit/config.toml:** Configures the Streamlit application theme.
+- **styles/style.css:** Contains custom CSS styling for the application.
+- **screenshots/:** Stores application screenshots.
+- **app.py:** Main Streamlit application.
+- **langchain_config.py:** Configures the LangChain and Groq integration.
+- **requirements.txt:** Lists the required Python dependencies.
+- **README.md:** Project documentation.
+- **.gitignore:** Specifies files and folders excluded from Git tracking.
+
+## 6. Application Workflow
 
 1. The user enters a company name or research topic in the Streamlit application.
-2. The user selects a Groq model.
-3. NewsAPI retrieves relevant news article metadata.
+2. The user selects a Groq model, article count, and sorting preference.
+3. NewsAPI retrieves relevant news article metadata based on the search query and selected filters.
 4. The retrieved article information is prepared as context for the research prompt.
 5. LangChain formats the prompt and passes it to the selected Groq model.
 6. Groq processes the provided information and generates a structured research summary.
 7. Streamlit displays the generated report along with the original news articles.
 8. The user can download the research summary or revisit previous searches using Recent Searches.
 
-## 6. Installation and Setup
+## 7. Installation and Setup
 
 ### Prerequisites
 
@@ -120,7 +164,7 @@ Activate the virtual environment on Windows:
 python -m pip install -r requirements.txt
 ```
 
-## 7. Environment Configuration
+## 8. Environment Configuration
 
 Create a `.env` file in the project root directory and configure the following environment variables:
 
@@ -138,7 +182,7 @@ Replace the placeholder values with your actual API keys.
 
 **Note:** Never share or upload your actual API keys to GitHub. The `.env` file is excluded using `.gitignore`.
 
-## 8. Running the Application
+## 9. Running the Application
 
 After installing the dependencies and configuring the environment variables, run the following command:
 
@@ -148,9 +192,9 @@ python -m streamlit run app.py
 
 The application will open in your default web browser.
 
-Enter a company name or research topic, select an AI model, and click the Research button to generate the research summary.
+Enter a company name or research topic, select an AI model, choose the article count and sorting preference, and click the Get News button to generate the research summary.
 
-## 9. Limitations
+## 10. Limitations
 
 - The availability and historical coverage of news articles depend on the NewsAPI subscription plan.
 - The quality and completeness of generated summaries depend on the information available in the retrieved article metadata.
@@ -158,13 +202,13 @@ Enter a company name or research topic, select an AI model, and click the Resear
 - Recent Search History is maintained only during the active application session.
 - Groq model availability and usage limits depend on the user's Groq account and API plan.
 
-## 10. Future Enhancements
+## 11. Future Enhancements
 
 - Historical news analysis with extended date-range support.
 - Sentiment analysis of retrieved news articles.
 - Additional research and visualization capabilities.
 
-## 11. Conclusion
+## 12. Conclusion
 
 The project demonstrates the integration of NewsAPI, LangChain, Groq API, and Streamlit to build an AI-powered news research application.
 
